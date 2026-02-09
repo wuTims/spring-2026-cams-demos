@@ -1,0 +1,248 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a1628;
+  color: #e0f0ff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#game-wrapper {
+  width: 502px;
+  position: relative;
+}
+
+/* ── HUD ─────────────────────────────────── */
+
+#hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0, 20, 50, 0.85);
+  padding: 8px 16px;
+  border-radius: 8px 8px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+#hud.hidden {
+  visibility: hidden;
+}
+
+#score-display,
+#timer-display {
+  min-width: 100px;
+}
+
+#pause-btn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #e0f0ff;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 2px 8px;
+  transition: background 0.2s;
+}
+
+#pause-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Grid ────────────────────────────────── */
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  width: 502px;
+  height: 502px;
+  background: #0d2137;
+  gap: 1px;
+  border: 1px solid #0d2137;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+
+.cell {
+  background: #132e4a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ── Turtle styling ──────────────────────── */
+
+.turtle-head {
+  font-size: 32px;
+  filter: hue-rotate(280deg) saturate(1.5);
+}
+
+.turtle-body {
+  font-size: 22px;
+  filter: hue-rotate(280deg) saturate(1.5) brightness(1.15);
+}
+
+.seaweed {
+  font-size: 24px;
+}
+
+/* ── Overlays ────────────────────────────── */
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(5, 15, 35, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  z-index: 10;
+  backdrop-filter: blur(2px);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  text-align: center;
+  padding: 24px;
+  max-width: 400px;
+}
+
+.overlay-content h1 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.overlay-content p {
+  font-size: 15px;
+  margin-bottom: 12px;
+  color: #a0c8e8;
+}
+
+.hint {
+  font-style: italic;
+  opacity: 0.7;
+  margin-top: 16px !important;
+}
+
+/* ── Difficulty slider ───────────────────── */
+
+#difficulty-control {
+  margin: 16px 0;
+}
+
+#difficulty-control label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+#difficulty-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 200px;
+  height: 6px;
+  background: #1a3a5c;
+  border-radius: 3px;
+  outline: none;
+}
+
+#difficulty-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4ecdc4;
+  cursor: pointer;
+}
+
+#difficulty-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4ecdc4;
+  cursor: pointer;
+  border: none;
+}
+
+/* ── Buttons ─────────────────────────────── */
+
+.play-again-btn {
+  background: #4ecdc4;
+  color: #0a1628;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.play-again-btn:hover {
+  background: #3dbdb5;
+  transform: scale(1.05);
+}
+
+.play-again-btn:active {
+  transform: scale(0.97);
+}
+
+/* ── Leaderboard ─────────────────────────── */
+
+.leaderboard {
+  margin: 16px 0 8px;
+}
+
+.leaderboard h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  color: #4ecdc4;
+}
+
+.leaderboard table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.leaderboard th {
+  color: #6a9ab8;
+  font-weight: 600;
+  padding: 4px 8px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.leaderboard td {
+  padding: 4px 8px;
+  text-align: left;
+  color: #c0daf0;
+}
+
+.leaderboard tr.highlight td {
+  color: #4ecdc4;
+  font-weight: 600;
+}

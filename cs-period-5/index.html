@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Slots</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="machine" id="machine">
+    <!-- Decorative top -->
+    <div class="machine-top">
+      <div class="machine-title">SLOTS</div>
+    </div>
+
+    <!-- Win % display -->
+    <div class="win-percent" id="win-percent">Win Rate: 30.0%</div>
+
+    <!-- Reels window -->
+    <div class="reels-frame">
+      <div class="reels-window">
+        <div class="reel" data-reel="0">
+          <div class="symbol" data-reel="0" data-row="top">🍒</div>
+          <div class="symbol" data-reel="0" data-row="mid">🍒</div>
+          <div class="symbol" data-reel="0" data-row="bot">🍒</div>
+        </div>
+        <div class="reel" data-reel="1">
+          <div class="symbol" data-reel="1" data-row="top">🍋</div>
+          <div class="symbol" data-reel="1" data-row="mid">🍋</div>
+          <div class="symbol" data-reel="1" data-row="bot">🍋</div>
+        </div>
+        <div class="reel" data-reel="2">
+          <div class="symbol" data-reel="2" data-row="top">🍊</div>
+          <div class="symbol" data-reel="2" data-row="mid">🍊</div>
+          <div class="symbol" data-reel="2" data-row="bot">🍊</div>
+        </div>
+      </div>
+      <!-- Payline indicator -->
+      <div class="payline"></div>
+    </div>
+
+    <!-- Result display -->
+    <div class="result-display" id="result-display">&nbsp;</div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="balance-area">
+        <div class="balance-label">BALANCE</div>
+        <div class="balance-value" id="balance">$100</div>
+      </div>
+      <div class="bet-area">
+        <div class="bet-label">BET</div>
+        <div class="bet-buttons" id="bet-buttons">
+          <button class="bet-btn active" data-bet="1">$1</button>
+          <button class="bet-btn" data-bet="5">$5</button>
+          <button class="bet-btn" data-bet="10">$10</button>
+          <button class="bet-btn" data-bet="25">$25</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lever -->
+    <div class="lever-area" id="lever-area">
+      <div class="lever-track">
+        <div class="lever-shaft" id="lever-shaft">
+          <div class="lever-knob" id="lever-knob"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over overlay -->
+  <div class="game-over-overlay" id="game-over-overlay">
+    <div class="game-over-content">
+      <div class="game-over-title">GAME OVER</div>
+      <div class="game-over-text">You ran out of money!</div>
+      <button class="reset-btn" id="reset-btn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

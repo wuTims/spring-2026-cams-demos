@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productivity Unlock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="header__title">Productivity Unlock</h1>
+    <div class="header__bank" id="coinBankDisplay">0 coins</div>
+  </header>
+
+  <main class="main-layout">
+    <section class="panel" id="classesPanel">
+      <div class="panel__header">
+        <h2 class="panel__title">Classes & Assignments</h2>
+        <button class="btn btn--add" id="addClassBtn">+ Add Class</button>
+      </div>
+      <div id="classesList" class="classes-list"></div>
+    </section>
+
+    <section class="panel" id="appsPanel">
+      <div class="panel__header">
+        <h2 class="panel__title">Apps</h2>
+      </div>
+      <div id="appsGrid" class="apps-grid"></div>
+    </section>
+  </main>
+
+  <!-- Class Modal -->
+  <div class="modal-overlay" id="classModal">
+    <div class="modal">
+      <button class="modal__close" data-close-modal>&times;</button>
+      <h2 class="modal__title" id="classModalTitle">Add Class</h2>
+      <form id="classForm">
+        <input type="hidden" id="classId">
+        <div class="form-group">
+          <label for="className">Class Name</label>
+          <input type="text" id="className" required placeholder="e.g. Math 101" autocomplete="off">
+        </div>
+        <div class="modal__actions">
+          <button type="submit" class="btn btn--primary">Save</button>
+          <button type="button" class="btn btn--danger" id="deleteClassBtn" style="display:none;">Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assignment Modal -->
+  <div class="modal-overlay" id="assignmentModal">
+    <div class="modal">
+      <button class="modal__close" data-close-modal>&times;</button>
+      <h2 class="modal__title" id="assignmentModalTitle">Add Assignment</h2>
+      <form id="assignmentForm">
+        <input type="hidden" id="assignmentClassId">
+        <input type="hidden" id="assignmentId">
+        <div class="form-group">
+          <label for="assignmentTitle">Title</label>
+          <input type="text" id="assignmentTitle" required placeholder="e.g. Homework #3" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="assignmentDescription">Description</label>
+          <textarea id="assignmentDescription" rows="3" placeholder="Details about the assignment..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="assignmentImage">Image (optional, max 500KB)</label>
+          <input type="file" id="assignmentImage" accept="image/*">
+          <div id="imagePreview" class="image-preview" style="display:none;">
+            <img id="imagePreviewImg" alt="Preview">
+            <button type="button" class="btn btn--small btn--danger" id="removeImageBtn">Remove</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="assignmentDueDate">Due Date & Time</label>
+            <input type="datetime-local" id="assignmentDueDate" required>
+          </div>
+          <div class="form-group">
+            <label for="assignmentSize">Size</label>
+            <select id="assignmentSize" required>
+              <option value="S">S — 10 coins</option>
+              <option value="M" selected>M — 25 coins</option>
+              <option value="L">L — 50 coins</option>
+              <option value="XL">XL — 100 coins</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal__actions">
+          <button type="submit" class="btn btn--primary">Save</button>
+          <button type="button" class="btn btn--danger" id="deleteAssignmentBtn" style="display:none;">Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Purchase Modal -->
+  <div class="modal-overlay" id="purchaseModal">
+    <div class="modal modal--purchase">
+      <button class="modal__close" data-close-modal>&times;</button>
+      <div class="purchase-app-icon" id="purchaseAppIcon"></div>
+      <h2 class="modal__title" id="purchaseAppName"></h2>
+      <p class="purchase-balance">Your balance: <span id="purchaseBalance">0</span> coins</p>
+      <div class="form-group">
+        <label for="purchaseCoins">Coins to spend</label>
+        <input type="number" id="purchaseCoins" min="1" placeholder="Enter coins..." autocomplete="off">
+      </div>
+      <p class="purchase-preview" id="purchasePreview">= 0 minutes of screen time</p>
+      <button class="btn btn--primary btn--unlock" id="purchaseUnlockBtn" disabled>Unlock</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

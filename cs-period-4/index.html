@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sea Turtle Snake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrapper">
+    <div id="hud">
+      <span id="score-display">Score: <span id="score">0</span></span>
+      <span id="timer-display">Time: <span id="timer">0:00</span></span>
+      <button id="pause-btn" title="Pause">⏸️</button>
+    </div>
+
+    <div id="grid"></div>
+
+    <!-- Ready Overlay -->
+    <div id="overlay-ready" class="overlay">
+      <div class="overlay-content">
+        <h1>🐢 Sea Turtle Snake</h1>
+        <p>Guide the turtle to eat all the seaweed!</p>
+        <div id="difficulty-control">
+          <label for="difficulty-slider">Seaweed: <span id="difficulty-label">1</span></label>
+          <input type="range" id="difficulty-slider" min="1" max="5" value="1">
+        </div>
+        <p class="hint">Press an arrow key to start</p>
+      </div>
+    </div>
+
+    <!-- Paused Overlay -->
+    <div id="overlay-paused" class="overlay hidden">
+      <div class="overlay-content">
+        <h1>⏸️ Paused</h1>
+        <p>Press the pause button or P to resume</p>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="overlay-gameover" class="overlay hidden">
+      <div class="overlay-content">
+        <h1>💀 Game Over</h1>
+        <p>Score: <span id="go-score"></span> | Time: <span id="go-time"></span></p>
+        <div id="go-leaderboard"></div>
+        <button class="play-again-btn">Play Again</button>
+      </div>
+    </div>
+
+    <!-- Win Overlay -->
+    <div id="overlay-win" class="overlay hidden">
+      <div class="overlay-content">
+        <h1>🎉 You Win!</h1>
+        <p>Score: <span id="win-score"></span> | Time: <span id="win-time"></span></p>
+        <div id="win-leaderboard"></div>
+        <button class="play-again-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas"></canvas>
+
+      <div id="start-hint" class="start-hint" style="display: none;">
+        <p>Press any arrow key to start</p>
+        <p class="keys">Arrow Keys or WASD</p>
+      </div>
+
+      <div id="death-overlay" class="death-overlay">
+        <h1>Game Over</h1>
+        <span class="final-score-label">Score</span>
+        <div id="final-score" class="final-score-value">0</div>
+        <h3>Leaderboard</h3>
+        <ol id="death-leaderboard" class="death-leaderboard"></ol>
+        <button id="restart-btn" class="restart-btn">Restart</button>
+      </div>
+    </div>
+
+    <div class="scoreboard">
+      <h2>Score</h2>
+      <div id="current-score" class="score-value">0</div>
+      <h3>Top Scores</h3>
+      <ol id="leaderboard-list" class="leaderboard-list"></ol>
+    </div>
+  </div>
+
+  <script src="leaderboard.js"></script>
+  <script src="renderer.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

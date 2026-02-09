@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>American Roulette</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1 class="title">American Roulette</h1>
+
+  <div id="game">
+    <!-- ── Wheel Section ── -->
+    <div id="wheel-section">
+      <div id="wheel-container">
+        <div id="wheel-pointer"></div>
+        <div id="wheel"></div>
+        <div id="wheel-center"></div>
+        <div id="ball"></div>
+      </div>
+      <div id="result-display"></div>
+    </div>
+
+    <!-- ── Table Section ── -->
+    <div id="table-section">
+      <div id="balance-display">Balance: $<span id="balance-amount">1000</span></div>
+
+      <div id="betting-table">
+        <div id="zero-section">
+          <div class="zero-cell" data-number="0">0</div>
+          <div class="zero-cell" data-number="00">00</div>
+        </div>
+
+        <div id="main-grid">
+          <div id="number-grid"></div>
+
+          <div id="column-bets">
+            <div class="outside-bet column-bet" data-bet="column-1">2:1</div>
+            <div class="outside-bet column-bet" data-bet="column-2">2:1</div>
+            <div class="outside-bet column-bet" data-bet="column-3">2:1</div>
+          </div>
+        </div>
+
+        <div id="outside-bets">
+          <div class="outside-row">
+            <div class="outside-bet dozen-bet" data-bet="dozen-1">1st 12</div>
+            <div class="outside-bet dozen-bet" data-bet="dozen-2">2nd 12</div>
+            <div class="outside-bet dozen-bet" data-bet="dozen-3">3rd 12</div>
+          </div>
+          <div class="outside-row">
+            <div class="outside-bet" data-bet="low">1-18</div>
+            <div class="outside-bet" data-bet="even">Even</div>
+            <div class="outside-bet color-bet red-bet" data-bet="red">Red</div>
+            <div class="outside-bet color-bet black-bet" data-bet="black">Black</div>
+            <div class="outside-bet" data-bet="odd">Odd</div>
+            <div class="outside-bet" data-bet="high">19-36</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="controls">
+        <div id="chip-tray">
+          <button class="chip-btn selected" data-value="1">$1</button>
+          <button class="chip-btn" data-value="5">$5</button>
+          <button class="chip-btn" data-value="25">$25</button>
+          <button class="chip-btn" data-value="100">$100</button>
+        </div>
+        <div id="action-buttons">
+          <button id="spin-btn">Spin</button>
+          <button id="clear-btn">Clear Bets</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Game Over Overlay ── -->
+  <div id="game-over" class="hidden">
+    <div id="game-over-content">
+      <h2>Game Over</h2>
+      <p>You've run out of chips!</p>
+      <button id="play-again-btn">Play Again ($1,000)</button>
+    </div>
+  </div>
+
+  <!-- Scripts in dependency order -->
+  <script src="js/constants.js"></script>
+  <script src="js/bets.js"></script>
+  <script src="js/wheel.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
