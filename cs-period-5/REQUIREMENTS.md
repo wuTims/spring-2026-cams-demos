@@ -1,0 +1,22 @@
+Requirements
+
+- Pull down a lever to start the machine
+- Put money in and gain reward if you win
+- 3 panels
+    - Randomize the spins of each panel
+- We should be able to set a % chance of the user winning
+- If you get 3 of the same in a row horizontally, you get paid
+- Each play costs money
+    - You start with starting money
+    - If you run out of money it’s game over/can’t spin
+    - You can choose how much money you input
+        - Give a list of “bet amount” options
+        - If they win, they get 2x money
+- Graphical based UI
+    - Actual slots spinning
+    - Can pull down the lever
+    - You can see the full machine
+    - Pixel based
+- Have a “house” entity that has all of the money we input
+    - Starts with large amount of money
+    - Pays out user
